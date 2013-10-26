@@ -31,3 +31,22 @@ namespace WebApp
 }
 ```
 
+Handlers are classes that handle individual requests. These are derived
+from `Dolstagis.Web.Handler`; each handles `GET`, `POST`, `PUT`, `DELETE`,
+`OPTIONS` or `PATCH` requests for a single route:
+
+```c#
+using Dolstagis.Web;
+
+namespace WebApp
+{
+    [Route("/user/{name}")]
+    public class Index : Handler
+    {
+        public object Get(string name)
+        {
+            return View("~/hello.nustache", new { Message = "Hello " + name });
+        }
+    }
+}
+```
