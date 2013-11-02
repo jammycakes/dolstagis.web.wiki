@@ -12,7 +12,7 @@ this.AddViews("~/errors");
 
 and then create a file in your `errors` folder called `404.mustache` or
 `404.cshtml` or `404.spark` or whatever. If you haven't defined a view
-for your specific error code, Mustache will look for one called `default`
+for your specific error code, Dolstagis will look for one called `default`
 and use that instead.
 
 The error handler will pass the exception that was thrown (wrapping it in
