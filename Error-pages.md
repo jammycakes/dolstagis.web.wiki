@@ -1,7 +1,10 @@
-Dolstagis has a very simple and straightforward way of rendering error pages.
-It simply looks for an appropriate view in a folder called `~/errors`. You can
-use any view engine that you have registered for this, whether Nustache, Spark,
-Razor or something of your own invention.
+By default, Dolstagis will render a basic page when an error occurs. If this is
+not quite what you want, you can easily customise your own.
+
+Just register a folder of views with a virtual path of `~/errors` and create
+views within this folder for whichever custom errors you wish to show. You can
+use whichever view engines you have registered for your application, whether
+Nustache, Spark, Razor or something else of your own invention.
 
 So for example, to create your own custom 404 error page, you would include
 a line such as this in your module's constructor:
