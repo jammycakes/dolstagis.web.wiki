@@ -1,18 +1,26 @@
+_Note: these instructions apply to version 0.2.0 of the Dolstagis.Web framework, which has not yet been released._
+
 Create a new empty web project then add references to the following packages:
 
  * Dolstagis.Web
  * Dolstagis.Web.Aspnet
  * Dolstagis.Web.Nustache
 
-Add the following section to your web.config:
+Add a file to your project called `DolstagisConfiguration` with the following contents:
 
-```xml
-<system.webServer>
-	<handlers>
-		<clear />
-		<add name="Dolstagis" type="Dolstagis.Web.Aspnet.HttpRequestHandler, Dolstagis.Web.Aspnet" path="*" verb="*" />
-	</handlers>
-</system.webServer>
+```c#
+using Dolstagis.Web.Aspnet;
+
+namespace WebApp
+{
+    public class DolstagisConfiguration : IConfigurator
+    {
+        public void Configure(Dolstagis.Web.Application application)
+        {
+            application.ScanForFeatures();
+        }
+    }
+}
 ```
 
 Add a handler to your project, this is derived from `Dolstagis.Web.Handler` and performs
@@ -42,15 +50,15 @@ using Dolstagis.Web;
 
 namespace WebApp
 {
-	public class HomeFeature : Feature
-	{
-		public HomeFeature()
-		{
-			AddStaticFiles("~/content");
-			AddViews("~/", "views");
-			AddHandler<Index>();
-		}
-	}
+    public class HomeFeature : Feature
+    {
+        public HomeFeature()
+        {
+            AddStaticFiles("~/content");
+            AddViews("~/", "views");
+            AddHandler<Index>();
+        }
+    }
 }
 ```
 
