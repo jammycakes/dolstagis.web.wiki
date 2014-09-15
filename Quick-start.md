@@ -1,4 +1,4 @@
-_Note: these instructions apply to version 0.2.0 of the Dolstagis.Web framework, which has not yet been released._
+_Note: these instructions apply to version 0.2.0 of the Dolstagis.Web framework, which has not yet been released to NuGet._
 
 Create a new empty web project then add references to the following packages:
 
