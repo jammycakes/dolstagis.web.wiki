@@ -34,7 +34,7 @@ namespace WebApp
 }
 ```
 
-Add a module to your project, this is derived from `Dolstagis.Web.Module` and defines
+Add a feature to your project, this is derived from `Dolstagis.Web.Feature` and defines
 the handlers, static files and view template locations that it uses:
 
 ```c#
@@ -42,9 +42,9 @@ using Dolstagis.Web;
 
 namespace WebApp
 {
-	public class HomeModule : Module
+	public class HomeFeature : Feature
 	{
-		public HomeModule()
+		public HomeFeature()
 		{
 			AddStaticFiles("~/content");
 			AddViews("~/", "views");
@@ -58,7 +58,7 @@ In this example, static files will be served up from a folder called "content"
 and views will be placed in a folder called "views". Dolstagis.Web uses Nustache
 as its view engine; support for other view engines is planned.
 
-Each module includes a StructureMap `Registry` where you can declare your
+Each feature includes a StructureMap `Registry` where you can declare your
 dependencies for injection. See the source code for examples on how to do this.
 Dolstagis.Web also uses StructureMap to create your handlers, so you can
 inject dependencies into these as required.

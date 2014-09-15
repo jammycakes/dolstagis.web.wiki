@@ -1,5 +1,5 @@
-Modules are at the very heart of a Dolstagis.Web application.
-Each module encapsulates a feature within your application, and
+Features are at the very heart of a Dolstagis.Web application.
+Each feature encapsulates a feature within your application, and
 consists of definitions of:
 
  * Routes and handlers
@@ -12,16 +12,16 @@ In most other MVC frameworks, these have to be added on with
 additional code; Dolstagis.Web will have these built into the framework
 at a very fundamental level.
 
-A module is a class that is derived from `Dolstagis.Web.Module`:
+A feature is a class that is derived from `Dolstagis.Web.Feature`:
 
 ```c#
 using Dolstagis.Web;
 
 namespace WebApp
 {
-	public class HomeModule : Module
+	public class HomeFeature : Feature
 	{
-		public HomeModule()
+		public HomeFeature()
 		{
 			AddStaticFiles("~/content");
 			AddViews("~/", "views");
@@ -31,18 +31,18 @@ namespace WebApp
 }
 ```
 
-Modules also handle configuration of the IOC container. Dolstagis.Web uses
+Features also handle configuration of the IOC container. Dolstagis.Web uses
 StructureMap for dependency injection, and includes a StructureMap `Registry`
 class which you can configure like so:
 
 ```c#
-public HomeModule()
+public HomeFeature()
 {
     Services.For<IUserManager>().Use<UserManager>();
 }
 ```
 
-Modules are auto-discovered at load time. The order in which they are loaded
+Features are auto-discovered at load time. The order in which they are loaded
 is non-deterministic.
 
 ## Handlers
@@ -76,7 +76,7 @@ used, and just wasting memory and CPU time, as well as being harder to
 maintain.
 
 Handlers are automatically created using StructureMap, so you can inject any
-dependencies that you declared in your modules like so:
+dependencies that you declared in your features like so:
 
 ```c#
 using Dolstagis.Web;
@@ -110,4 +110,4 @@ of these, each of which has some helper methods:
  * `Json`: returns a `JsonResult`: your model will be serialised as JSON with
    a content type of application/json.
  * `Static`: returns a `StaticResult`: the contents of a static file defined
-   in your module.
+   in your feature.

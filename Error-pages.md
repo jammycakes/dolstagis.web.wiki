@@ -7,7 +7,7 @@ use whichever view engines you have registered for your application, whether
 Nustache, Spark, Razor or something else of your own invention.
 
 So for example, to create your own custom 404 error page, you would include
-a line such as this in your module's constructor:
+a line such as this in your feature's constructor:
 
 ```c#
 this.AddViews("~/errors");
