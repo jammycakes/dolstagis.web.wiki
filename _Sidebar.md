@@ -3,6 +3,5 @@
 1. [[Features and controllers]]
   * [[Routing]]
   * [[Controller responses]]
-  * [[Status codes and errors]]
 1. [[Feature switches]]
 1. [[Error pages]]
