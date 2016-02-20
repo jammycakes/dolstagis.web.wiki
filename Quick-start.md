@@ -79,3 +79,29 @@ bearing this attribute:
 ```c#
             Route.AllControllersInAssembly();
 ```
+
+Routes can include parameters:
+
+```c#
+using Dolstagis.Web;
+
+namespace WebApp
+{
+    [Route("/{language?}")]
+    public class Index
+    {
+        public object Get(string language = null)
+        {
+            switch(language?.ToLowerInvariant()) {
+                case "de":
+                    return "Guten Tag, die ganze Welt";
+                case "gd":
+                    return "Ceud Mìle Fàilte";
+                case "en":
+                default:
+                    return "Hello world";
+            }
+        }
+    }
+}
+```
