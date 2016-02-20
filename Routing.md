@@ -65,17 +65,17 @@ followed by a character to indicate what the parameter is to match.
 
 So for example:
 
- | Route specification | Path to be matched           | Result                    |
- |---------------------|------------------------------|---------------------------|
- | `/user/{name}`      | `/user`                      | *Will not match*          |
- |                     | `/user/coriolanus`           | name = "coriolanus"       |
- |                     | `/user/coriolanus/carpathia` | *Will not match*          |
- | `/user/{name?}`     | `/user`                      | name = (default value)    |
- |                     | `/user/rayford`              | name = "rayford"          |
- |                     | `/user/rayford/everdeen`     | *Will not match*          |
- | `/user/{name+}`     | `/user`                      | *Will not match*          |
- |                     | `/user/caesar`               | name = "caesar"           |
- |                     | `/user/caesar/stonagal`      | name = "caesar/stonagal"  |
- | `/user/{name*}`     | `/user`                      | name = (default value)    |
- |                     | `/user/hattie`               | name = "hattie"           |
- |                     | `/user/hattie/trinkett`      | name = "hattie/trinkett"  |
+| Route specification | Path to be matched           | Result                    |
+|---------------------|------------------------------|---------------------------|
+| `/user/{name}`      | `/user`                      | *Will not match*          |
+|                     | `/user/coriolanus`           | name = "coriolanus"       |
+|                     | `/user/coriolanus/carpathia` | *Will not match*          |
+| `/user/{name?}`     | `/user`                      | name = (default value)    |
+|                     | `/user/rayford`              | name = "rayford"          |
+|                     | `/user/rayford/everdeen`     | *Will not match*          |
+| `/user/{name+}`     | `/user`                      | *Will not match*          |
+|                     | `/user/caesar`               | name = "caesar"           |
+|                     | `/user/caesar/stonagal`      | name = "caesar/stonagal"  |
+| `/user/{name*}`     | `/user`                      | name = (default value)    |
+|                     | `/user/hattie`               | name = "hattie"           |
+|                     | `/user/hattie/trinkett`      | name = "hattie/trinkett"  |
