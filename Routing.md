@@ -79,3 +79,16 @@ So for example:
 | `/user/{name*}`     | `/user`                      | name = (default value)    |
 |                     | `/user/hattie`               | name = "hattie"           |
 |                     | `/user/hattie/trinkett`      | name = "hattie/trinkett"  |
+
+There are a couple of other rules to bear in mind when defining routes. First, there can only be one greedy parameter in a route (whether required or optional), and it must occur at the end. Second, optional parameters (whether greedy or otherwise) can only be followed by other optional parameters. So for example, the following routes are valid:
+
+    /user/{forename?}/{surname?}
+    /user/{forename}/{surname+}
+    /user/{forename?}/{surname*}
+
+Whereas the following routes are not:
+
+    /user/{forename?}/{surname}
+    /user/{forename+}/{surname?}
+    /user/{name*}/profile
+
