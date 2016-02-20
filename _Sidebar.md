@@ -1,5 +1,5 @@
 1. [[Home]]
 1. [[Quick start]]
-1. [[Features and handlers]]
+1. [[Features and controllers]]
 1. [[Feature switches]]
 1. [[Error pages]]
