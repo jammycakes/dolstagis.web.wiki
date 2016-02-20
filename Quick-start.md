@@ -24,9 +24,7 @@ namespace WebApp
 }
 ```
 
-Add a feature to your project, this is derived from `Dolstagis.Web.Feature` and wires up
-your controllers, configures your IOC container, and provides various other configuration
-capabilities:
+Add a feature to your project:
 
 ```c#
 using Dolstagis.Web;
@@ -45,3 +43,39 @@ namespace WebApp
 }
 ```
 
+## A quick explanation
+
+Every Dolstagis.Web application has, at the very minimum, three essential components:
+
+ * One or more features
+ * One or more controllers
+ * An IOC container
+
+### Features
+
+A feature is a grouping of functionality in Dolstagis.Web.
+
+Features are derived from `Dolstagis.Web.Feature` and wire up your controllers, configure
+your IOC container, and provide various other configuration capabilities. To this end they
+provide a fluent interface that allows them to be configured in the constructor.
+
+### Controllers
+
+A controller is a class that responds to an individual web request. Controllers are POCOs:
+they do not have to derive from any base class. They just have to define methods for each
+HTTP method to which they wish to respond (GET, POST, PUT, DELETE, OPTIONS etc) and a route.
+
+There are two ways of specifying a route to a controller. One is to define a route to it in
+your feature:
+
+```c#
+            Route.From("/").To.Controller<Index>();
+```
+
+Or alternatively, you can annotate it with the `[Route]` attribute as shown above. In the
+latter case, you must then configure your feature to scan its assembly for all routes
+bearing this attribute:
+
+```c#
+            Route.AllControllersInAssembly();
+```
