@@ -44,3 +44,38 @@ Simply configure the route in your feature's constructor like this:
             Route.From("/user/{name}").To.Controller<UserController>();
 ```
 
+## Route syntax
+
+Route definitions follow a simple syntax, based on the path to the route. The route may begin
+with a slash (`/`) or an application-relative prefix (`~/`); these are ignored, so the following
+route definitions are all equivalent:
+
+```c#
+    [Route("user/{name}")]
+    [Route("/user/{name}")]
+    [Route("~/user/{name}")]
+```
+
+Parts of the path in braces are route parameters. These consist of the parameter name, optionally
+followed by a character to indicate what the parameter is to match.
+
+ * `?` indicates that the parameter is optional: it will match the next part of the path, if present.
+ * `+` indicates that the parameter is required and greedy: it will match the whole of the rest of the path.
+ * `*` indicates that the parameter is optional and greedy: it will match the whole of the rest of the path.
+
+So for example:
+
+ | Route specification | Path to be matched           | Result                    |
+ |---------------------|------------------------------|---------------------------|
+ | `/user/{name}`      | `/user`                      | *Will not match*          |
+ |                     | `/user/coriolanus`           | name = "coriolanus"       |
+ |                     | `/user/coriolanus/carpathia` | *Will not match*          |
+ | `/user/{name?}`     | `/user`                      | name = (default value)    |
+ |                     | `/user/rayford`              | name = "rayford"          |
+ |                     | `/user/rayford/everdeen`     | *Will not match*          |
+ | `/user/{name+}`     | `/user`                      | *Will not match*          |
+ |                     | `/user/caesar`               | name = "caesar"           |
+ |                     | `/user/caesar/stonagal`      | name = "caesar/stonagal"  |
+ | `/user/{name*}`     | `/user`                      | name = (default value)    |
+ |                     | `/user/hattie`               | name = "hattie"           |
+ |                     | `/user/hattie/trinkett`      | name = "hattie/trinkett"  |
