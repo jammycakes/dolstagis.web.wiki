@@ -28,3 +28,28 @@ only send a set of headers.
 
 If you return null from a controller, a `404 Not Found` result will be sent to the browser.
 
+When reporting an error code to the browser (`4xx` or `5xx`), it is recommended that you throw an exception
+rather than returning a status code. This is because there is a common interception mechanism for logging
+exceptions which is not triggered when status results are returned directly. The `Status` instances for
+HTTP error statuses have a method, `CreateException()`, which creates an exception that you can throw in
+your controller:
+
+    // throws an HTTP 451 status code
+    throw Status.NotAvailableForLegalReasons.CreateException();
+
+## String or StringBuilder
+
+By default, these are rendered as plain text, with a MIME type of `text/plain`, encoded in UTF-8.
+
+## XML-ish
+
+By default, anything XML-ish (`XDocument`, `XmlDocument`) will be rendered as XML, with a MIME type of `application/xml`, encoded in UTF-8.
+
+## Plain Old CLR Objects (POCOs)
+
+If you return a POCO from your controller, Dolstagis.Web will do some content negotiation to figure out
+how to handle it. This is based on the `Accept:` HTTP header sent by the client; the best matching
+format will be chosen. Content will be returned as UTF-8.
+
+By default, Dolstagis.Web will serialise your object as XML or JSON if either of these is specified, otherwise
+it will fall back to plain text using the default implementation of `.ToString()`.
