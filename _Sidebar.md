@@ -3,5 +3,6 @@
 1. [[Features and controllers]]
   * [[Routing]]
   * [[Controller responses]]
+1. [[Static content]]
 1. [[Feature switches]]
 1. [[Error pages]]
