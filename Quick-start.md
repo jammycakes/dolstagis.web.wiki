@@ -51,6 +51,12 @@ Every Dolstagis.Web application has, at the very minimum, three essential compon
  * One or more controllers
  * An IOC container
 
+Web applications will also want to introduce other components, such as:
+
+ * Views
+ * Static content
+ * Custom error pages
+
 ### Features
 
 A feature is a grouping of functionality in Dolstagis.Web.
@@ -105,3 +111,22 @@ namespace WebApp
     }
 }
 ```
+
+Note that each controller can only handle requests for a single route. This is a deliberate
+design decision: it keeps your controllers lightweight.
+
+### IOC container
+
+The original version of Dolstagis.Web included a hard-coded dependency on StructureMap.
+As of version 0.4.0, however, Dolstagis.Web adopts a "Bring Your Own IOC Container" approach.
+StructureMap is currently the only IOC container supported, but it should be possible to write
+providers for other IOC containers as needed.
+
+To specify an IOC container, you must do two things:
+
+ 1. Reference the NuGet package for the Dolstagis.Web IOC container provider that you
+    wish to use (in this case, Dolstagis.Web.StructureMap);
+ 2. Specify the container in at least one non-switchable feature.
+
+The fluent configuration interface allows you to configure the IOC container to specify your
+own services.
