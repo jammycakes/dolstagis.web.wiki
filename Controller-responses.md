@@ -19,4 +19,12 @@ There are also a couple of other options that are intended primarily for Dolstag
 `StatusResult` and `ExceptionResult`. Since there are other, more advisable ways of achieving the same
 result, their use is not recommended in your own code.
 
-## 
+## Status codes, exceptions, and null.
+
+Dolstagis.Web provides a class, `Status`, which defines instances of all the available HTTP status codes.
+If you return one of these, it will render the default page for that status, if one has been defined.
+Some status codes (such as `204 No Content`) should not send a body; in these cases, Dolstagis.Web will
+only send a set of headers.
+
+If you return null from a controller, a `404 Not Found` result will be sent to the browser.
+
