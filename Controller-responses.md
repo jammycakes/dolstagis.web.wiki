@@ -53,3 +53,16 @@ format will be chosen. Content will be returned as UTF-8.
 
 By default, Dolstagis.Web will serialise your object as XML or JSON if either of these is specified, otherwise
 it will fall back to plain text using the default implementation of `.ToString()`.
+
+## Async support
+
+Dolstagis.Web supports asynchronous controller actions:
+
+```c#
+public async Task<object> Get(string name)
+{
+    return await _userService.GetUserAsync(name);
+}
+```
+
+These will automatically be awaited.
